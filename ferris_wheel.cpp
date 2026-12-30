@@ -1,26 +1,31 @@
 #include <bits/stdc++.h>
-// To be Continued
+
+using ll = long long;
 using namespace std;
 
 int main(){
 
 	ios::sync_with_stdio(false);
 	cin.tie(nullptr);
+    ll n, x;
+    cin>>n>>x;
+    vector<ll> a(n);
 
-	int n, x;
-	cin>>n>>x;
+    for(int i = 0; i<n; i++){cin>>a[i];}
 
-	vector<int> v(n);
+    sort(a.begin(),a.end());
 
-	for(int i = 0;i<n;i++){
-		cin>>v[i];
-	}
-
-	sort(v.begin(),v.end());
-	int current = 0;
-	int ans = 0;
-
-
-	cout<<ans<<"\n";
+    ll right = a.size() - 1;
+    ll left = 0;
+    ll gondolas = 0;
+    
+    while(right>=left){
+        if(a[right] + a[left] <= x){
+            ++left;
+        }
+        --right;
+        ++gondolas;
+    }
+	cout<<gondolas<<"\n";
 	return 0;
 }
