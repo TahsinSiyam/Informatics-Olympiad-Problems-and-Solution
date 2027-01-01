@@ -1,46 +1,30 @@
 #include <bits/stdc++.h>
-// To be Continued
+
 using namespace std;
 
 int main(){
 
 	ios::sync_with_stdio(false);
 	cin.tie(nullptr);
-	
-	long long n, t;
-	cin>>n>>t;
+    long long n, t;
+    cin>>n>>t;
+    vector<long long> a(n);
+    for(int i = 0;i<n;i++){cin>>a[i];}
+    
+    long long sum = 0;
+    long long l = 0;
+    long long ans = 0;
 
-	vector<int> v(n);
+    for(int r = 0;r<n;r++){
+        sum += a[r];
+        while(sum > t && l<= r){
+            sum -= a[l];
+            l++;
+        }
 
-	for(int i = 0;i<n;i++){
-		int temp;
-		cin>>temp;
-		if(temp<t){
-			v.push_back(temp);
-		}
-		else if(temp == t){
-			cout<<1<<"\n";
-			return 0;
-		}
+        ans = max(ans,r - l + 1);
+    }
 
-	}
-
-	sort(v.begin(),v.end());
-
-	int ans = 0;
-	int index = 0;
-
-
-	while(true){
-		if(t<=0 || t - v[index] <= 0){
-			break;
-		}
-		t-=v[index];
-		ans++;
-		index++;
-	}
-
-	cout<<ans<<"\n";
-
+    cout<<ans<<"\n";
 	return 0;
 }
